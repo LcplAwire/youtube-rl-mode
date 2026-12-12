@@ -55,19 +55,3 @@ YouTube enforces strict `TrustedHTML` Content Security Policy rules. All UI elem
 | `M` | Toggle Mute |
 | `ArrowLeft` / `ArrowRight` | Seek `-5s` / `+5s` |
 | `Escape` | Exit Reels Mode & restore YouTube DOM |
-
-## Automated Testing
-
-A self-contained test harness lives in `tests/` (keeping the extension root zero-dependency):
-
-- **Static checks** (manifest, syntax, Trusted Types CSP compliance, `ytrm-` CSS scoping):
-  ```bash
-  node tests/static-checks.mjs
-  ```
-- **Playwright E2E tests** (Chromium + mock YouTube SPA with `require-trusted-types-for 'script'` CSP):
-  ```bash
-  cd tests
-  npm install
-  npx playwright install chromium
-  npm test
-  ```
