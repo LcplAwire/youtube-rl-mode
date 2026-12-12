@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Reels Mode",
+  "version": "1.0.0",
+  "description": "Transform YouTube feeds and Up Next into a full-screen, vertical scroll-snapping Reels experience with native 16:9 playback.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "page-bridge.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ]
+}
